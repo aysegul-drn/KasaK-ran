@@ -16,3 +16,8 @@ Güvenlik > Doğruluk (mizan/hash) > Performans > UI cilası.
 
 ## Token kuralı
 Yalnızca aktif faz dosyası ve ilgili kod dosyaları açılır; yama uygula, tüm dosyayı yeniden yazma.
+
+## Kontrol listesi
+- [x] Ortam kuruldu (`.venv`, `backend/.env`, `frontend/dist`)
+- [x] Uygulama doğrulandı (`/` 200, `/api/auth/login` 200, `/api/phases` 18 faz)
+- [x] Kurallar ve çalışma ritmi doğrulandı (`.env` ve `.venv` git dışı)
