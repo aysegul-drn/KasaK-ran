@@ -26,6 +26,7 @@ def test_faz10_tampered_hash(client):
     with SessionLocal() as db:
         for f in db.query(YevmiyeFisi).filter(YevmiyeFisi.fis_no.like("%-X")).all(): db.delete(f)
         db.commit()
+    if client.get("/api/stats").json()["total"] == 0: client.post("/api/dev/new-data")
     tid = ok_flow(client)
     client.post(f"/api/dev/tamper?tid={tid}")
     r = client.post(f"/api/transfers/{tid}/verify", json={"code": last_otp(client)})
