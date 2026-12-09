@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+frontend/dist/
+frontend/android/
+backend/.env
+backend/data/
+backend/storage/
+__pycache__/
+*.pyc
+.pytest_cache/

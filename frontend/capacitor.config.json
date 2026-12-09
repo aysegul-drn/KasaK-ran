@@ -1,0 +1,6 @@
+{
+  "appId": "com.muhasebe.aktarim",
+  "appName": "Muhasebe Aktarım",
+  "webDir": "dist",
+  "server": { "androidScheme": "http", "cleartext": true }
+}
