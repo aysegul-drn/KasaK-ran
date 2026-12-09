@@ -1,6 +1,6 @@
 """FAZ 2 - Delta Sync: yalnızca yeni/değişen kayıtlar (is_transferred=0 VEYA updated_at > son başarılı aktarım)."""
 from sqlalchemy import func, or_, select, update
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 from ..models import Cari, Fatura, Transfer, YevmiyeFisi
 
 def last_sync(db: Session):
@@ -12,7 +12,7 @@ def _cond(M, ls):
 def get_delta(db: Session) -> dict:
     ls = last_sync(db)
     cariler = db.scalars(select(Cari).where(_cond(Cari, ls)).order_by(Cari.id)).all()
-    faturalar = db.scalars(select(Fatura).where(_cond(Fatura, ls)).order_by(Fatura.id)).all()
+    faturalar = db.scalars(select(Fatura).options(selectinload(Fatura.cari)).where(_cond(Fatura, ls)).order_by(Fatura.id)).all()
     fisler = db.scalars(select(YevmiyeFisi).where(_cond(YevmiyeFisi, ls)).order_by(YevmiyeFisi.id)).all()
     return {
         "v": 1,
